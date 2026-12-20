@@ -1,0 +1,78 @@
+singleton Config Config.qml
+singleton Tui Tui.qml
+singleton Icons Icons.qml
+singleton BarState BarState.qml
+singleton WidgetRegistry WidgetRegistry.qml
+singleton Notifications Notifications.qml
+singleton Osd Osd.qml
+singleton BtIcons BtIcons.qml
+singleton SysStats SysStats.qml
+singleton Reminders Reminders.qml
+singleton Timers Timers.qml
+
+BarContent BarContent.qml
+BatteryPill BatteryPill.qml
+BluetoothIcon BluetoothIcon.qml
+RecIndicator RecIndicator.qml
+BluetoothPanel2 BluetoothPanel2.qml
+Brightness Brightness.qml
+MonitorsPanel MonitorsPanel.qml
+BrightnessPanel BrightnessPanel.qml
+Clock Clock.qml
+CalendarPanel CalendarPanel.qml
+ReminderRow ReminderRow.qml
+DateWidget DateWidget.qml
+FillBar FillBar.qml
+WifiDots WifiDots.qml
+MediaPane MediaPane.qml
+MediaWidget MediaWidget.qml
+NotificationPanel NotificationPanel.qml
+NotificationToast NotificationToast.qml
+PanelIcon PanelIcon.qml
+PowerPanel PowerPanel.qml
+PowerWidget PowerWidget.qml
+SettingsPanel SettingsPanel.qml
+VolumeWidget VolumeWidget.qml
+VolumePanel VolumePanel.qml
+WifiPanel WifiPanel.qml
+Ws Ws.qml
+WindowWidget WindowWidget.qml
+Zone Zone.qml
+SLbl SLbl.qml
+SChip SChip.qml
+SSlider SSlider.qml
+SToggle SToggle.qml
+SField SField.qml
+SIconBtn SIconBtn.qml
+SWidgetRow SWidgetRow.qml
+Island Island.qml
+StatCell StatCell.qml
+SysmonWidget SysmonWidget.qml
+TextCell TextCell.qml
+SysmonPanel SysmonPanel.qml
+Spacer Spacer.qml
+Border Border.qml
+TuiPanel TuiPanel.qml
+TuiPane TuiPane.qml
+TuiLine TuiLine.qml
+TuiAction TuiAction.qml
+TuiBars TuiBars.qml
+TuiMeter TuiMeter.qml
+TuiPrompt TuiPrompt.qml
+TuiTabs TuiTabs.qml
+TuiSwitch TuiSwitch.qml
+Icon Icon.qml
+TuiHeader TuiHeader.qml
+SStep SStep.qml
+singleton Weather Weather.qml
+ControlCenterPanel ControlCenterPanel.qml
+WeatherPanel WeatherPanel.qml
+CcGlass CcGlass.qml
+CcTile CcTile.qml
+CcCircle CcCircle.qml
+CcArrow CcArrow.qml
+CcWideTile CcWideTile.qml
+CcSmallTile CcSmallTile.qml
+CcSlider CcSlider.qml
+CcSliderTile CcSliderTile.qml
+TimerPanel TimerPanel.qml
