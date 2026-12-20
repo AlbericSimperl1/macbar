@@ -148,7 +148,7 @@ Singleton {
     }
 
     // ---- IPC (Hyprland-binds) ------------------------------------------
-    // qs -p ~/bar_hypr/macos ipc call osd brightness 5
+    // qs -p ~/.config/quickshell/macos ipc call osd brightness 5
     IpcHandler {
         target: "osd"
         function brightness(delta: int): void {

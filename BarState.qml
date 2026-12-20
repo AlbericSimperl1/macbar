@@ -49,7 +49,7 @@ Singleton {
         }
     }
 
-    // qs -p ~/bar_hypr/macmac ipc call bar toggle settings
+    // qs -p ~/macmac ipc call bar toggle settings
     IpcHandler {
         target: "bar"
         function toggle(panel: string): void {
