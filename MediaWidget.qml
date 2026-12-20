@@ -15,7 +15,6 @@ Item {
     readonly property bool island: Config.mediaIsland
     readonly property real cell: island ? Config.pillAcross(s) - 6 : Math.round(20 * s)
     readonly property real padAlong: island ? 7 : 0
-    readonly property real padAcross: island ? 3 : 0
 
     readonly property var player: {
         const ps = Mpris.players.values;
@@ -59,8 +58,10 @@ Item {
     }
 
     visible: wantVisible
-    implicitWidth: grid.implicitWidth + 2 * (vertical ? padAcross : padAlong)
-    implicitHeight: grid.implicitHeight + 2 * (vertical ? padAlong : padAcross)
+    // eilandje: dwars precies even dik als de hover-pill (tekst is hoger dan cell); langs afgerond zodat de randen scherp blijven
+    readonly property real across: island ? Config.pillAcross(s) : (vertical ? grid.implicitWidth : grid.implicitHeight)
+    implicitWidth: vertical ? across : Math.ceil(grid.implicitWidth) + 2 * padAlong
+    implicitHeight: vertical ? Math.ceil(grid.implicitHeight) + 2 * padAlong : across
 
     Rectangle {
         visible: root.island
@@ -71,9 +72,11 @@ Item {
 
     Grid {
         id: grid
-        x: root.vertical ? (root.width - width) / 2 : root.padAlong
-        y: root.vertical ? root.padAlong : (root.height - height) / 2
-        columns: root.vertical ? 1 : root.shown.length + 1
+        // shortcut: 1px naar rechts omdat de tekst rechts nog lucht in z'n glyphs heeft; klopt niet meer als tekst vooraan staat
+        x: root.vertical ? Math.round((root.width - width) / 2) : root.padAlong + (root.island ? 1 : 0)
+        y: root.vertical ? root.padAlong : Math.round((root.height - height) / 2)
+        // precies zoveel kolommen als zichtbare items: een lege kolom telt in Grid toch een spacing mee (8px extra rechts)
+        columns: root.vertical ? 1 : root.shown.length + (Config.textMode ? 1 : 0)
         spacing: 8
         verticalItemAlignment: Grid.AlignVCenter
         horizontalItemAlignment: Grid.AlignHCenter
