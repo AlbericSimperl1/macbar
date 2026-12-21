@@ -19,6 +19,8 @@ Item {
     property rect join: Qt.rect(0, 0, 0, 0)
     property real joinRadius: 0
     property real fillet: 0
+    // > 0: dit glas zelf leest geen backdrop maar ligt als tint en glans op de blur van Hyprland; join gaat over zoveel px over in de backdrop
+    property real live: 0
     // wat de shader moet bedekken: dit glas plus de tweede rechthoek
     readonly property rect area: join.width > 0 ? Qt.rect(Math.min(0, join.x), Math.min(0, join.y), Math.max(width, join.x + join.width) - Math.min(0, join.x), Math.max(height, join.y + join.height) - Math.min(0, join.y)) : Qt.rect(0, 0, width, height)
     // positie in het venster: telt de x/y van elke voorouder op, zodat het meebeweegt als iets verschuift
@@ -79,6 +81,7 @@ Item {
             property vector2d box2Size: Qt.vector2d(gl.join.width, gl.join.height)
             property real box2Radius: gl.joinRadius
             property real fillet: gl.fillet
+            property real live: gl.live
     }
     }
 }

@@ -69,7 +69,7 @@ Singleton {
     property int panelRadius: 24
     property bool panelsAutoSize: true
     property string glassStyle: "liquid"  // Bedieningspaneel: liquid (breekt de achtergrond, shader) | blur (gewone vervaging)
-    property int glassBlur: 35            // vervaging van wat achter het Liquid Glass ligt (bar en panels), 0-100 %
+    property int glassBlur: 35            // vervaging van wat achter het Liquid Glass ligt (panels; de bar volgt de blur van Hyprland), 0-100 %
     property bool barGlass: true          // uit: gewone bar, de panels houden hun Liquid Glass (panel gap staat dan vast op 4)
 
     // ── Toasts ──

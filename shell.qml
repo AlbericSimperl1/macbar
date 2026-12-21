@@ -3,7 +3,6 @@ import QtQuick
 import Quickshell
 import Quickshell.Wayland
 import Quickshell.Hyprland
-import Quickshell.Io
 import QtQuick.Effects
 
 ShellRoot {
@@ -176,8 +175,8 @@ ShellRoot {
                     Region {
                         x: win.barX
                         y: win.barY
-                        width: win.barGlass ? 0 : win.barW
-                        height: win.barGlass ? 0 : win.barH
+                        width: win.barW
+                        height: win.barH
                         radius: Config.barRadius
                     }
                     Region {
@@ -186,6 +185,14 @@ ShellRoot {
                         width: win.panelHere && !win.liquidPanel ? win.panelW : 0
                         height: win.panelHere && !win.liquidPanel ? win.panelH : 0
                         radius: Config.panelRadius
+                    }
+                    // vastgegroeid panel: de overgang van bar naar panel, met de holle hoeken (buiten het glas houdt ignore_alpha de blur weg)
+                    Region {
+                        readonly property real r: Config.panelRadius
+                        x: win.horizontal ? win.panelX - r : win.pos === "left" ? win.panelX : win.panelX + win.panelW - r
+                        y: !win.horizontal ? win.panelY - r : win.pos === "top" ? win.panelY : win.panelY + win.panelH - r
+                        width: !win.joinGlass ? 0 : win.horizontal ? win.panelW + 2 * r : r
+                        height: !win.joinGlass ? 0 : win.horizontal ? r : win.panelH + 2 * r
                     }
                 }
 
@@ -210,27 +217,10 @@ ShellRoot {
                 }
                 // alle panels (ook het Bedieningspaneel): Liquid Glass zodra er een verse foto is, het panel is dan één grote glasplaat
                 readonly property bool liquidPanel: panelHere && Config.glassStyle === "liquid" && snapOk
-                // de bar is Liquid Glass (tenzij uitgezet): hij breekt de wallpaper (er staan nooit vensters achter de bar, exclusive zone)
-                property string wallpaper: ""
-                property string wallResize: "crop:center"   // zoals awww hem tekent: crop:<gravity> | fit | stretch | no
-                readonly property bool barGlass: Config.barGlass && Config.glassStyle === "liquid" && wallImg.status === Image.Ready
+                // de bar is Liquid Glass (tenzij uitgezet): zelfde shader als de panels, maar op de live blur van Hyprland, dus zonder foto
+                readonly property bool barGlass: Config.barGlass && Config.glassStyle === "liquid"
                 // panel tegen de bar (gap 0): bar en panel worden één glasplaat met holle hoeken waar ze elkaar raken
                 readonly property bool joinGlass: barGlass && liquidPanel && panelJoined
-                Process {
-                    id: wallQuery
-                    // awww query geeft het pad; hoe awww schaalt (en bij crop welk stuk hij houdt) staat alleen in zijn cache
-                    command: ["sh", "-c", "awww query; for f in \"$HOME\"/.cache/awww/*/\"$0\"; do tr '\\0' '\\n' < \"$f\"; done", perScreen.modelData.name]
-                    running: Config.glassStyle === "liquid"
-                    stdout: StdioCollector {
-                        // regel: ": DP-3: 3440x1440, scale: 1, currently displaying: image: /pad/naar.jpg"
-                        onStreamFinished: {
-                            const l = text.split("\n").find(s => s.indexOf(" " + perScreen.modelData.name + ":") >= 0 && s.indexOf("image: ") >= 0);
-                            win.wallpaper = l ? "file://" + encodeURI(l.split("image: ")[1].trim()) : "";
-                            const r = text.split("\n").find(s => /^(crop:|fit|stretch|no$)/.test(s));
-                            win.wallResize = r || "crop:center";
-                        }
-                    }
-                }
                 // de foto is alleen bruikbaar als hij genomen is voor het panel openging; wisselen tussen panels houdt hem
                 Connections {
                     target: BarState
@@ -289,29 +279,6 @@ ShellRoot {
                                 }
                             }
                         }
-                        // op de plek van de bar de wallpaper: de momentopname bevat daar de bar zelf, en die zou zichzelf breken
-                        Item {
-                            x: win.barX - backdrop.x
-                            y: win.barY - backdrop.y
-                            width: win.barW
-                            height: win.barH
-                            clip: true
-                            Image {
-                                id: wallImg
-                                x: -parent.x
-                                y: -parent.y
-                                width: backdrop.width
-                                height: backdrop.height
-                                source: win.wallpaper
-                                // zelfde uitsnede als awww, anders staat er in de bar een ander stuk van de foto dan eronder
-                                readonly property string grav: win.wallResize.startsWith("crop:") ? win.wallResize.slice(5) : "center"
-                                fillMode: win.wallResize === "fit" ? Image.PreserveAspectFit : win.wallResize === "stretch" ? Image.Stretch : win.wallResize === "no" ? Image.Pad : Image.PreserveAspectCrop
-                                horizontalAlignment: grav.endsWith("left") ? Image.AlignLeft : grav.endsWith("right") ? Image.AlignRight : Image.AlignHCenter
-                                verticalAlignment: grav.startsWith("top") ? Image.AlignTop : grav.startsWith("bottom") ? Image.AlignBottom : Image.AlignVCenter
-                                sourceSize: Qt.size(width, height)
-                                asynchronous: true
-                            }
-                        }
                     }
                     // zoals MacShell: het stuk van de foto rond het panel, eerst echt vervaagd (Gaussisch), dan pas door het glas gebroken
                     ShaderEffectSource {
@@ -322,12 +289,11 @@ ShellRoot {
                         visible: false
                         // binnen de foto blijven: daarbuiten is alles doorzichtig, en dat maakte het glas aan de schermrand
                         // doorzichtig (de tegels leken rechts afgekapt als het panel tegen de rand stond)
-                        // zonder glaspanel alleen de bar: daar ligt overal wallpaper onder, ook als de foto oud is
-                        readonly property bool wide: win.liquidPanel
-                        readonly property real x0: Math.max(0, (wide ? Math.min(win.barX, win.panelX - 20) : win.barX) - backdrop.x)
-                        readonly property real y0: Math.max(0, (wide ? Math.min(win.barY, win.panelY - 20) : win.barY) - backdrop.y)
-                        readonly property real x1: Math.min(backdrop.width, (wide ? Math.max(win.barX + win.barW, win.panelX + win.panelW + 20) : win.barX + win.barW) - backdrop.x)
-                        readonly property real y1: Math.min(backdrop.height, (wide ? Math.max(win.barY + win.barH, win.panelY + win.panelH + 20) : win.barY + win.barH) - backdrop.y)
+                        // en buiten de bar: die staat zelf op de foto
+                        readonly property real x0: Math.max(win.pos === "left" ? win.barX + win.barW - backdrop.x : 0, win.panelX - 20 - backdrop.x)
+                        readonly property real y0: Math.max(win.pos === "top" ? win.barY + win.barH - backdrop.y : 0, win.panelY - 20 - backdrop.y)
+                        readonly property real x1: Math.min(win.pos === "right" ? win.barX - backdrop.x : backdrop.width, win.panelX + win.panelW + 20 - backdrop.x)
+                        readonly property real y1: Math.min(win.pos === "bottom" ? win.barY - backdrop.y : backdrop.height, win.panelY + win.panelH + 20 - backdrop.y)
                         sourceRect: Qt.rect(x0, y0, x1 - x0, y1 - y0)
                     }
                     MultiEffect {
@@ -400,6 +366,7 @@ ShellRoot {
                         }
                         joinRadius: Config.panelRadius
                         fillet: Config.panelRadius
+                        live: Math.max(1, Config.panelRadius)
                     }
 
                     Rectangle {
@@ -423,10 +390,8 @@ ShellRoot {
 
                         HoverHandler {
                             id: barHover
-                            onHoveredChanged: if (hovered) {
+                            onHoveredChanged: if (hovered)
                                 screenSnap.grab();
-                                wallQuery.running = Config.glassStyle === "liquid";   // nieuwe wallpaper oppikken
-                            }
                         }
 
                         // empty bar space closes the panel; widgets sit on top and take their own clicks

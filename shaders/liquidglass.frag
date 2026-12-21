@@ -46,6 +46,7 @@ layout(std140, binding = 0) uniform buf {
     float box2Radius;
     float fillet;       // radius of the concave rounding where the two boxes meet, px
     vec3 tintRgb;       // colour of the dark-mode tint (Config.glassColor)
+    float live;         // > 0: the first box has no backdrop texture, only tint + light over the compositor's blur; box2 fades to the texture over this many px
 };
 
 layout(binding = 1) uniform sampler2D src;
@@ -190,6 +191,11 @@ void main()
     float l = dot(col, vec3(0.2126, 0.7152, 0.0722));
     col = mix(vec3(l), col, saturation);
     vec3 tintC = mix(vec3(1.0), tintRgb, dark);
+    if (live > 0.0) {   // premultiplied from here: the untinted share stays see-through, the compositor's blur fills it in
+        float tex = aBase * smoothstep(0.0, live, roundBox(q, hs, r));
+        col *= tex;
+        aBase = mix(tex, 1.0, tintMix);
+    }
     col = mix(col, tintC, tintMix);
     col += mix(0.055, 0.020, dark);
 
@@ -253,5 +259,5 @@ void main()
 
     float aGlass = cov * aBase;                    // the backdrop's transparency becomes the glass's
     float a = aGlass + shadow * (1.0 - aGlass);
-    fragColor = vec4(col * aGlass, a) * qt_Opacity;   // premultiplied alpha
+    fragColor = vec4(col * (live > 0.0 ? cov : aGlass), a) * qt_Opacity;   // premultiplied alpha (live: col already is)
 }
