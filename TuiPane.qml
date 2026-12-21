@@ -15,16 +15,12 @@ ColumnLayout {
     Text {
         visible: pane.title !== ""
         Layout.leftMargin: 10
-        // "Bluetooth · 2 connected": alles na de eerste " · " gedimd en niet vet
-        textFormat: Text.StyledText
-        text: {
-            const esc = t => t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-            const i = pane.title.indexOf(" · ");
-            return i < 0 ? "<b>" + esc(pane.title) + "</b>" : "<b>" + esc(pane.title.slice(0, i)) + "</b> · " + esc(pane.title.slice(i + 3));
-        }
+        textFormat: Text.PlainText
+        text: pane.title
         color: Tui.dim
         font.family: Tui.family
-        font.pixelSize: 12
+        font.pixelSize: 11
+        font.weight: Tui.dimWeight
     }
 
     Rectangle {

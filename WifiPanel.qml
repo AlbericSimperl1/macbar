@@ -437,7 +437,8 @@ TuiPanel {
                 elide: Text.ElideRight
                 color: Tui.dim
                 font.family: Tui.family
-                font.pixelSize: 14
+                font.pixelSize: 13
+                font.weight: Tui.dimWeight
             }
             Text {
                 readonly property string progress: {

@@ -23,8 +23,8 @@ Text {
     bottomPadding: 4
     color: enabled ? Tui.text : Tui.dim
     font.family: Tui.family
-    font.pixelSize: Tui.statusSize
-    font.weight: Font.Medium
+    font.pixelSize: Tui.statusSize - (enabled ? 0 : 1)
+    font.weight: enabled ? Font.Medium : Tui.dimWeight
     scale: ma.pressed ? 0.94 : 1
     Behavior on scale {
         NumberAnimation {
@@ -66,7 +66,8 @@ Text {
         text: action.key
         color: Tui.dim
         font.family: action.font.family
-        font.pixelSize: action.font.pixelSize
+        font.pixelSize: Tui.statusSize - 1
+        font.weight: Tui.dimWeight
     }
 
     MouseArea {

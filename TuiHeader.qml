@@ -31,7 +31,8 @@ RowLayout {
         text: hdr.detail
         color: Tui.dim
         font.family: Tui.family
-        font.pixelSize: Tui.statusSize
+        font.pixelSize: Tui.statusSize - 1
+        font.weight: Tui.dimWeight
     }
     RowLayout {
         id: extraRow

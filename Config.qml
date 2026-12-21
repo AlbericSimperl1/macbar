@@ -71,7 +71,6 @@ Singleton {
     property string glassStyle: "liquid"  // Bedieningspaneel: liquid (breekt de achtergrond, shader) | blur (gewone vervaging)
     property int glassBlur: 35            // vervaging van wat achter het Liquid Glass ligt (bar en panels), 0-100 %
     property bool barGlass: true          // uit: gewone bar, de panels houden hun Liquid Glass (panel gap staat dan vast op 4)
-    readonly property int panelWidthMax: 800
 
     // ── Toasts ──
     property int toastWidth: 340
@@ -98,6 +97,8 @@ Singleton {
 
     // ── Widget formatting ──
     property string clockFormat: "HH.mm"
+    readonly property var clockParts: ["timer", "pomodoro", "alarm", "clock"]
+    property var clockItems: ["timer", "pomodoro", "alarm", "clock"]   // volgorde van de tijd en de indicators in de klok-widget
     property string dateFormat: "ddd d MMM"
     property string dateLocale: "nl_NL"
     property int workspaceCount: 9
@@ -223,6 +224,7 @@ Singleton {
         data.sysmonItems = sysmonItems;
         data.sysmonOff = sysmonOff;
         data.mediaItems = mediaItems;
+        data.clockItems = clockItems;
         store.setText(JSON.stringify(data, null, 2));
     }
 
@@ -269,6 +271,8 @@ Singleton {
         }
         if (Array.isArray(data.mediaItems))
             mediaItems = data.mediaItems.filter(k => mediaParts.indexOf(k) >= 0).concat(mediaParts.filter(k => data.mediaItems.indexOf(k) < 0));
+        if (Array.isArray(data.clockItems))
+            clockItems = data.clockItems.filter(k => clockParts.indexOf(k) >= 0).concat(clockParts.filter(k => data.clockItems.indexOf(k) < 0));
         _ensureAllPlaced();
     }
 
@@ -357,6 +361,9 @@ Singleton {
     }
     function moveSysmon(s, delta) {
         _moveIn("sysmonItems", s, delta);
+    }
+    function moveClockItem(k, delta) {
+        _moveIn("clockItems", k, delta);
     }
     function moveMediaItem(k, delta) {
         _moveIn("mediaItems", k, delta);

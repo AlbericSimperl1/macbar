@@ -1,0 +1,38 @@
+{
+  ".claude/settings.json": {
+    "mtime": 1797851807.8206675,
+    "seen": 1797853161.6660433,
+    "ast_hash": "c3ceee9baf109ad5bb2c8a027f841c17",
+    "semantic_hash": ""
+  },
+  "ClockModel.js": {
+    "mtime": 1797803623.1129172,
+    "seen": 1797853161.666071,
+    "ast_hash": "8cb4411abf1a04e79fd2cd320373e85d",
+    "semantic_hash": ""
+  },
+  "ClockModel.test.js": {
+    "mtime": 1797803623.1495924,
+    "seen": 1797853161.6660855,
+    "ast_hash": "0dcff577a4f573fda2e43e31023c756c",
+    "semantic_hash": ""
+  },
+  "Model.js": {
+    "mtime": 1792785819.5659513,
+    "seen": 1797853161.6660943,
+    "ast_hash": "db2c5156f120e1486b801297f5e8f9ed",
+    "semantic_hash": ""
+  },
+  "Model.test.js": {
+    "mtime": 1792785819.5662997,
+    "seen": 1797853161.6661017,
+    "ast_hash": "492d6ec45387ac352d55134f51fed2ff",
+    "semantic_hash": ""
+  },
+  "CLAUDE.md": {
+    "mtime": 1797851807.8197575,
+    "seen": 1797853161.6661086,
+    "ast_hash": "83002ea5db332b40a385c8bc35c52169",
+    "semantic_hash": ""
+  }
+}

@@ -138,14 +138,16 @@ TuiPanel {
             text: "tab / 1–" + root.tabs.length + "  section\n↑ ↓  move   pgup pgdn  jump\n← →  change   ⏎  edit\nesc  close"
             color: Tui.dim
             font.family: Tui.family
-            font.pixelSize: 12
+            font.pixelSize: 11
+            font.weight: Tui.dimWeight
         },
         Text {
             Layout.leftMargin: 8
             text: "~/.config/quickshell/\nbar-config-macmac.json"
             color: Tui.dim
             font.family: Tui.family
-            font.pixelSize: 13
+            font.pixelSize: 12
+            font.weight: Tui.dimWeight
         }
     ]
 
@@ -588,7 +590,8 @@ TuiPanel {
                     text: "empty - move a widget here with " + (Config.vertical ? "T / M / B" : "L / C / R")
                     color: Tui.dim
                     font.family: Tui.family
-                    font.pixelSize: Tui.size
+                    font.pixelSize: Tui.size - 1
+                    font.weight: Tui.dimWeight
                     Layout.leftMargin: 8
                 }
 
@@ -683,6 +686,25 @@ TuiPanel {
                 label: "Format"
                 value: Config.clockFormat
                 onCommitted: v => Config.clockFormat = v
+            }
+            // tijd en indicators: ◀ ▶ (of ▲ ▼) schuift ze onderling
+            Repeater {
+                model: Config.clockItems
+                delegate: TuiLine {
+                    required property string modelData
+                    text: modelData
+
+                    TuiAction {
+                        text: Config.vertical ? "▲" : "◀"
+                        font.underline: false
+                        onClicked: Config.moveClockItem(modelData, -1)
+                    }
+                    TuiAction {
+                        text: Config.vertical ? "▼" : "▶"
+                        font.underline: false
+                        onClicked: Config.moveClockItem(modelData, 1)
+                    }
+                }
             }
         }
     }

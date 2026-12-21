@@ -33,10 +33,10 @@ RowLayout {
         delegate: Text {
             required property int modelData
             text: modelData < 0 ? "‹" : modelData > 0 ? "›" : st.value
-            color: modelData === 0 ? Tui.text : (arrowMa.containsMouse ? Tui.text : "#8e8e93")
+            color: modelData === 0 ? Tui.text : (arrowMa.containsMouse ? Tui.text : Tui.dim)
             font.family: Tui.family
-            font.pixelSize: Tui.size
-            font.bold: modelData === 0
+            font.pixelSize: Tui.size - (modelData === 0 ? 0 : 1)
+            font.weight: modelData === 0 ? Font.Bold : Tui.dimWeight
             MouseArea {
                 id: arrowMa
                 enabled: modelData !== 0

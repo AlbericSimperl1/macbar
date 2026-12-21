@@ -176,7 +176,8 @@ TuiPanel {
                                     text: root.stamp(card.n.time)
                                     color: Tui.dim
                                     font.family: Tui.family
-                                    font.pixelSize: 12
+                                    font.pixelSize: 11
+                                    font.weight: Tui.dimWeight
                                 }
                             }
                             Text {
@@ -188,7 +189,8 @@ TuiPanel {
                                 elide: Text.ElideRight
                                 color: card.expanded ? Tui.text : Tui.dim
                                 font.family: Tui.family
-                                font.pixelSize: 13
+                                font.pixelSize: card.expanded ? 13 : 12
+                                font.weight: card.expanded ? Font.Normal : Tui.dimWeight
                             }
                             RowLayout {
                                 id: cardActions

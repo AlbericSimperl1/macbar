@@ -8,7 +8,8 @@ Singleton {
 
     // macOS (Liquid Glass, donker): labels, glasplaten, systeemblauw voor wat aan staat
     readonly property color text: "#f5f5f7"
-    readonly property color dim: "#98989f"
+    readonly property color dim: Qt.alpha(text, 0xd0 / 255)   // gedimde tekst: zelfde kleur, 1px kleiner en in dimWeight
+    readonly property int dimWeight: Font.Light
     readonly property color rule: "#1fffffff"
     readonly property color selBg: "#f5f5f7"      // wit: knopjes, afspeelknop
     readonly property color selText: "#1d1d1f"

@@ -278,7 +278,8 @@ TuiPanel {
                             text: tile.m.pw + "×" + tile.m.ph
                             color: Tui.dim
                             font.family: Tui.family
-                            font.pixelSize: 12
+                            font.pixelSize: 11
+                            font.weight: Tui.dimWeight
                         }
                     }
 

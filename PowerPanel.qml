@@ -178,7 +178,8 @@ TuiPanel {
                 text: "In"
                 color: Tui.dim
                 font.family: Tui.family
-                font.pixelSize: 14
+                font.pixelSize: 13
+                font.weight: Tui.dimWeight
             }
             TuiMeter {
                 interactive: false
@@ -191,7 +192,8 @@ TuiPanel {
                 text: powerPanelRoot.countdown + " s"
                 color: Tui.dim
                 font.family: Tui.family
-                font.pixelSize: 14
+                font.pixelSize: 13
+                font.weight: Tui.dimWeight
             }
         }
     }

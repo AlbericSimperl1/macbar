@@ -19,6 +19,8 @@ Item {
     property color selTextColor: Tui.text
     property color textColor: Tui.text
     property color detailColor: Tui.dim
+    readonly property bool textDim: Qt.colorEqual(textColor, Tui.dim)
+    readonly property bool detailDim: Qt.colorEqual(detailColor, Tui.dim)
     property bool current: false  // wat nu in gebruik is: blauw rondje of vinkje
     property bool active: false   // gekozen, zoals de sectie in de zijbalk: balk blijft staan
     property bool selectable: true
@@ -121,8 +123,8 @@ Item {
             elide: Text.ElideRight
             color: line.lit ? line.selTextColor : line.textColor
             font.family: Tui.family
-            font.pixelSize: Tui.size
-            font.weight: line.current ? Font.DemiBold : Font.Normal
+            font.pixelSize: Tui.size - (line.textDim ? 1 : 0)
+            font.weight: line.current ? Font.DemiBold : line.textDim ? Tui.dimWeight : Font.Normal
         }
 
         Text {
@@ -130,7 +132,8 @@ Item {
             text: line.detail
             color: line.lit && line.selTextColor !== Tui.text ? line.selTextColor : line.detailColor
             font.family: Tui.family
-            font.pixelSize: Tui.size - 1
+            font.pixelSize: Tui.size - (line.detailDim ? 2 : 1)
+            font.weight: line.detailDim ? Tui.dimWeight : Font.Normal
         }
 
         RowLayout {

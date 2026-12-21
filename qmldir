@@ -19,6 +19,7 @@ Brightness Brightness.qml
 MonitorsPanel MonitorsPanel.qml
 BrightnessPanel BrightnessPanel.qml
 Clock Clock.qml
+ClockRing ClockRing.qml
 CalendarPanel CalendarPanel.qml
 ReminderRow ReminderRow.qml
 DateWidget DateWidget.qml

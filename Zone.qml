@@ -91,8 +91,8 @@ GridLayout {
                 cursorShape: Qt.PointingHandCursor
                 onClicked: BarState.close()
             }
-            // hover: zelfde aanwijzer, lager alpha; niet op spacers en widgets zonder klik/panel
-            readonly property bool hoverable: !Config.isSpacer(modelData) && ["ws", "battery"].indexOf(modelData) < 0
+            // hover: zelfde aanwijzer, lager alpha; niet op spacers, widgets zonder klik/panel en rec (is zelf al een pill)
+            readonly property bool hoverable: !Config.isSpacer(modelData) && ["ws", "battery", "rec"].indexOf(modelData) < 0
             HoverHandler {
                 id: hov
                 enabled: slot.hoverable
@@ -100,7 +100,7 @@ GridLayout {
             readonly property bool lit: panelOwner || hov.hovered
             readonly property bool pill: Config.widgetIndicator === "pill"
 
-            // zachte afgeronde rechthoek achter de widget (stijl "pill"): dezelfde vorm als het media-eilandje, 7px lucht langs de bar.
+            // volledig ronde pill achter de widget (stijl "pill"), zelfde dikte als het media-eilandje, 7px lucht langs de bar.
             // Zwak bij hover, sterker als zijn panel open is; een widget die zelf een eilandje is krijgt precies dat eilandje
             Rectangle {
                 readonly property bool own: !!(slot.item && slot.item.island) && !slot.panelOwner
@@ -116,7 +116,7 @@ GridLayout {
                 z: -1
                 width: Config.vertical ? across : along
                 height: Config.vertical ? along : across
-                radius: Config.islandRadius
+                radius: own ? Config.islandRadius : across / 2
                 anchors.centerIn: parent
                 color: Config.hoverTint(slot.panelOwner)
             }

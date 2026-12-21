@@ -65,7 +65,8 @@ Item {
             text: row.lead
             color: row.selected ? Tui.text : Tui.dim
             font.family: Tui.family
-            font.pixelSize: Tui.size
+            font.pixelSize: Tui.size - 1
+            font.weight: Tui.dimWeight
         }
         // vinkvakje
         Rectangle {
@@ -113,7 +114,8 @@ Item {
             text: row.rel
             color: row.selected ? Tui.text : row.relColor
             font.family: Tui.family
-            font.pixelSize: Tui.size
+            font.pixelSize: Tui.size - 1
+            font.weight: Tui.dimWeight
         }
     }
 }

@@ -87,7 +87,8 @@ TuiPanel {
     component Small: Text {
         color: Tui.dim
         font.family: Tui.family
-        font.pixelSize: 13
+        font.pixelSize: 12
+        font.weight: Tui.dimWeight
     }
     component Field: TextField {
         Layout.preferredHeight: 30
@@ -126,7 +127,8 @@ TuiPanel {
             text: root.year
             color: Tui.dim
             font.family: Tui.family
-            font.pixelSize: 22
+            font.pixelSize: 21
+            font.weight: Tui.dimWeight
         }
         SChip {
             label: "vandaag"
@@ -170,7 +172,6 @@ TuiPanel {
                 horizontalAlignment: Text.AlignHCenter
                 verticalAlignment: Text.AlignVCenter
                 text: root.loc.dayName((index + 1) % 7, Locale.ShortFormat).replace(/\./g, "").toLowerCase()
-                color: "#8e8e93"
             }
         }
 
@@ -180,6 +181,7 @@ TuiPanel {
                 id: cell
                 required property var modelData
                 readonly property bool isSel: modelData.k === root.sel
+                readonly property bool dimmed: !isSel && !isToday && (!modelData.inMonth || modelData.weekend)
                 readonly property bool isToday: modelData.k === root.today
                 readonly property bool tuiStop: true
                 function activate() {
@@ -198,10 +200,10 @@ TuiPanel {
                     anchors.centerIn: parent
                     anchors.verticalCenterOffset: -1
                     text: cell.modelData.n
-                    color: cell.isSel ? "#ffffff" : cell.isToday ? Tui.danger : !cell.modelData.inMonth ? "#636366" : cell.modelData.weekend ? Tui.dim : Tui.text
+                    color: cell.isSel ? "#ffffff" : cell.isToday ? Tui.danger : !cell.modelData.inMonth ? Qt.alpha(Tui.text, 0.5) : cell.modelData.weekend ? Tui.dim : Tui.text
                     font.family: Tui.family
-                    font.pixelSize: Tui.size
-                    font.bold: cell.isSel || cell.isToday
+                    font.pixelSize: Tui.size - (cell.dimmed ? 1 : 0)
+                    font.weight: cell.dimmed ? Tui.dimWeight : cell.isSel || cell.isToday ? Font.Bold : Font.Normal
                 }
                 Rectangle {
                     visible: !!root.marked[cell.modelData.k]
@@ -237,7 +239,7 @@ TuiPanel {
             Layout.preferredHeight: Tui.lineH
             verticalAlignment: Text.AlignVCenter
             text: "Niets gepland"
-            font.pixelSize: 14
+            font.pixelSize: 13
         }
 
         Repeater {
@@ -331,7 +333,7 @@ TuiPanel {
                 verticalAlignment: Text.AlignVCenter
                 rightPadding: 6
                 text: "melden"
-                font.pixelSize: 14
+                font.pixelSize: 13
             }
             Repeater {
                 model: Reminders.notifyOptions
@@ -355,7 +357,7 @@ TuiPanel {
             Layout.preferredHeight: Tui.lineH
             verticalAlignment: Text.AlignVCenter
             text: "Geen actieve herinneringen"
-            font.pixelSize: 14
+            font.pixelSize: 13
         }
 
         Repeater {

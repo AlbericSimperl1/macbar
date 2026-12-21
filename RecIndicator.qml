@@ -1,4 +1,4 @@
-// RecIndicator.qml - rode stip + duur zolang wf-recorder draait; klik stopt de opname
+// RecIndicator.qml - rode pill met stop-icoon + duur zolang wf-recorder draait; klik stopt de opname
 import QtQuick
 import Quickshell
 import Quickshell.Io
@@ -16,8 +16,9 @@ Item {
     }
     readonly property bool wantVisible: recording
 
-    implicitWidth: recRow.implicitWidth
-    implicitHeight: Math.round(24 * Config.widgetScale(widgetName))
+    readonly property real s: Config.widgetScale(widgetName)
+    implicitWidth: pill.width
+    implicitHeight: pill.height
 
     Process {
         id: check
@@ -39,24 +40,45 @@ Item {
         command: [Quickshell.env("HOME") + "/.config/hypr/scripts/record.sh"]
     }
 
-    Row {
-        id: recRow
+    // rode pill zoals macOS: witte cirkel met stop-vierkantje en de duur
+    Rectangle {
+        id: pill
         anchors.centerIn: parent
-        spacing: 6
-        Rectangle {
-            anchors.verticalCenter: parent.verticalCenter
-            width: 8
-            height: 8
-            radius: 4
-            color: "#ff453a"
-        }
-        Text {
-            visible: !Config.vertical
-            anchors.verticalCenter: parent.verticalCenter
-            text: "rec " + ic.elapsed
-            color: "#ff453a"
-            font.family: Config.fontFamily
-            font.pixelSize: Config.fontPx(ic.widgetName, 15)
+        height: Config.pillAcross(ic.s)
+        width: Math.round(recRow.implicitWidth + height * 0.8)
+        radius: height / 2
+        color: "#ff3b30"
+
+        Row {
+            id: recRow
+            anchors.centerIn: parent
+            spacing: Math.round(5 * ic.s)
+            Rectangle {
+                anchors.verticalCenter: parent.verticalCenter
+                width: Math.round(pill.height * 0.65)
+                height: width
+                radius: width / 2
+                color: "transparent"
+                border.color: "white"
+                border.width: Math.max(1, Math.round(1.5 * ic.s))
+                Rectangle {
+                    anchors.centerIn: parent
+                    width: Math.round(pill.height * 0.25)
+                    height: width
+                    radius: 1
+                    color: "white"
+                }
+            }
+            Text {
+                visible: !Config.vertical
+                anchors.verticalCenter: parent.verticalCenter
+                text: ic.elapsed
+                color: "white"
+                font.family: Config.fontFamily
+                font.pixelSize: Math.min(Config.fontPx(ic.widgetName, 13), Math.round(pill.height * 0.72))
+                font.weight: Font.DemiBold
+                font.features: ({ "tnum": 1 })
+            }
         }
     }
 

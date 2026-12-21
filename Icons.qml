@@ -93,6 +93,9 @@ Singleton {
             "mic-off": {
                 s: _mic + _slash
             },
+            "alarm": {
+                s: "M4 13a8 8 0 1 0 16 0a8 8 0 1 0 -16 0M12 9v4l2 2M5 3L2 6M22 6l-3-3M6.4 18.7L4 21M17.6 18.7L20 21"
+            },
             "bell": {
                 s: _bell,
                 f: "M6 16v-5a6 6 0 0 1 12 0v5l2 2H4z"

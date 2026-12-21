@@ -185,7 +185,8 @@ TuiPanel {
                     text: day.modelData.min + "°"
                     color: Tui.dim
                     font.family: Tui.family
-                    font.pixelSize: Tui.size
+                    font.pixelSize: Tui.size - 1
+                    font.weight: Tui.dimWeight
                 }
                 // het balkje: waar deze dag valt binnen het bereik van alle dagen
                 Item {
@@ -301,8 +302,8 @@ TuiPanel {
                             text: modelData.title.toUpperCase()
                             color: Tui.dim
                             font.family: Tui.family
-                            font.pixelSize: 11
-                            font.weight: Font.DemiBold
+                            font.pixelSize: 10
+                            font.weight: Tui.dimWeight
                         }
                     }
                     Text {
@@ -324,6 +325,7 @@ TuiPanel {
         text: "Updated " + Qt.formatTime(Weather.updated, "HH:mm") + " · wttr.in"
         color: Tui.dim
         font.family: Tui.family
-        font.pixelSize: 11
+        font.pixelSize: 10
+        font.weight: Tui.dimWeight
     }
 }

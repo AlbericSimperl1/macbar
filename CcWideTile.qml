@@ -55,8 +55,8 @@ Item {
                 elide: Text.ElideRight
                 color: Tui.dim
                 font.family: Tui.family
-                font.pixelSize: 12
-                font.weight: Font.Medium
+                font.pixelSize: 11
+                font.weight: Tui.dimWeight
             }
         }
         CcArrow {

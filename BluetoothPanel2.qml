@@ -331,7 +331,8 @@ TuiPanel {
                             text: "Battery"
                             color: Tui.dim
                             font.family: Tui.family
-                            font.pixelSize: 14
+                            font.pixelSize: 13
+                            font.weight: Tui.dimWeight
                         }
                         TuiMeter {
                             interactive: false
@@ -342,7 +343,8 @@ TuiPanel {
                             text: device.d ? Math.round(device.d.battery * 100) + "%" : ""
                             color: Tui.dim
                             font.family: Tui.family
-                            font.pixelSize: 14
+                            font.pixelSize: 13
+                            font.weight: Tui.dimWeight
                         }
                     }
                 }

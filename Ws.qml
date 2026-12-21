@@ -89,7 +89,7 @@ Item {
         // op hele pixels, anders worden de pills wazig
         y: root.vertical ? 0 : Math.round((root.height - height) / 2)
         flow: root.vertical ? Flow.TopToBottom : Flow.LeftToRight
-        spacing: root.style === "box" ? 0 : (root.style === "brackets" || root.style === "squircle" ? 2 : 5.5) // boxes touch, so hover and active blocks join
+        spacing: root.style === "box" ? 0 : (root.style === "brackets" || root.style === "squircle" ? 4 : 5.5) // boxes touch, so hover and active blocks join
 
         Repeater {
             id: rep
@@ -189,6 +189,7 @@ Item {
 
                 Text {
                     id: num
+                    readonly property bool lit: pill.isActive || pill.hasWindows
                     visible: root.numbered && !pill.boxLit
                     anchors.fill: parent
                     horizontalAlignment: Text.AlignHCenter
@@ -207,9 +208,9 @@ Item {
                         return n;
                     }
                     color: {
-                        return root.fg(pill.isActive || pill.hasWindows ? 1 : 0.45);
+                        return root.fg(lit ? 1 : root.style === "squircle" ? 0.6 : 0.45);
                     }
-                    font.bold: true
+                    font.bold: lit || root.style !== "squircle"
                     font.family: Config.fontFamily
                     font.pixelSize: root.textPx
                 }

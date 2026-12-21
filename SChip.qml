@@ -22,8 +22,8 @@ Rectangle {
         text: chip.label
         color: chip.sel ? Tui.text : (!chip.enabled ? Tui.dim : (chip.on ? Tui.on : Tui.text))
         font.family: Tui.family
-        font.pixelSize: Tui.statusSize
-        font.weight: chip.sel ? Font.DemiBold : Font.Normal
+        font.pixelSize: Tui.statusSize - (chip.sel || chip.enabled ? 0 : 1)
+        font.weight: chip.sel ? Font.DemiBold : chip.enabled ? Font.Normal : Tui.dimWeight
         font.capitalization: Font.Capitalize
     }
     Behavior on color {

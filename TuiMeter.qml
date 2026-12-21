@@ -44,7 +44,8 @@ Item {
         text: meter.label
         color: Tui.dim
         font.family: Tui.family
-        font.pixelSize: Tui.statusSize
+        font.pixelSize: Tui.statusSize - 1
+        font.weight: Tui.dimWeight
         font.features: ({ "tnum": 1 })
     }
 

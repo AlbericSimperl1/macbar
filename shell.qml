@@ -40,6 +40,7 @@ ShellRoot {
                 color: "transparent"
 
                 // Top (not Overlay): Hyprland hides Top-layer surfaces behind fullscreen windows
+                WlrLayershell.namespace: "macmac-bar"   // eigen layer_rule in Hyprland (xray)
                 WlrLayershell.layer: WlrLayer.Top
                 WlrLayershell.keyboardFocus: WlrKeyboardFocus.OnDemand
 
@@ -103,8 +104,8 @@ ShellRoot {
                 }
                 readonly property real panelH: BarState.activePanel === "settings" ? Config.panelHeightFor("settings", 620) : (Config.panelsAutoSize ? Math.min(Config.panelMaxHeight, Math.max(Config.panelMinHeight, contentH + 24)) : Config.panelHeightFor(BarState.activePanel, Config.panelMaxHeight))
 
-                // Settings opent midden op het scherm in plaats van tegen de bar; het venster groeit dan tot schermhoogte (of -breedte)
-                readonly property bool centered: panelHere && BarState.activePanel === "settings"
+                // via een sneltoets opent een panel midden op het scherm in plaats van tegen de bar
+                readonly property bool centered: panelHere && !BarState.fromBar
                 readonly property real screenW: perScreen.modelData.width
                 readonly property real screenH: perScreen.modelData.height
 
@@ -152,8 +153,9 @@ ShellRoot {
 
                 exclusiveZone: bt + 2
 
-                implicitHeight: horizontal ? (centered ? screenH - Config.barMargin : bt + win.gap + Config.panelMaxHeight) : 0
-                implicitWidth: horizontal ? 0 : (centered ? screenW - Config.barMargin : bt + win.gap + Config.panelWidthMax)
+                // altijd schermvullend (mask laat klikken door): meegroeien bij het openen toonde eerst een paar frames uitgerekte strepen
+                implicitHeight: horizontal ? screenH - Config.barMargin : 0
+                implicitWidth: horizontal ? 0 : screenW - Config.barMargin
 
                 mask: Region {
                     Region {
@@ -255,7 +257,7 @@ ShellRoot {
                 onHoveredChanged: {
                     if (hovered)
                         closeTimer.stop();
-                    else if (win.panelHere && !win.centered)   // Settings ligt ver van de bar: sluit met een klik ernaast of esc
+                    else if (win.panelHere && !win.centered && BarState.activePanel !== "settings")   // midden op het scherm, en Settings altijd: sluit met een klik ernaast of esc
                         closeTimer.start();
                 }
 

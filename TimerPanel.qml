@@ -198,7 +198,8 @@ TuiPanel {
                         elide: Text.ElideRight
                         color: Tui.dim
                         font.family: Tui.family
-                        font.pixelSize: 12
+                        font.pixelSize: 11
+                        font.weight: Tui.dimWeight
                     }
                 }
                 SIconBtn {
@@ -259,7 +260,8 @@ TuiPanel {
                 text: Timers.parse(durField.text) > 0 ? Timers.fmt(Timers.parse(durField.text)) : "unreadable duration"
                 color: Timers.parse(durField.text) > 0 ? Tui.dim : Tui.danger
                 font.family: Tui.family
-                font.pixelSize: 12
+                font.pixelSize: 11
+                font.weight: Tui.dimWeight
             }
             TuiAction {
                 text: "Start"
@@ -302,7 +304,8 @@ TuiPanel {
                         elide: Text.ElideRight
                         color: Tui.dim
                         font.family: Tui.family
-                        font.pixelSize: 12
+                        font.pixelSize: 11
+                        font.weight: Tui.dimWeight
                     }
                 }
                 TuiSwitch {

@@ -177,8 +177,8 @@ TuiPanel {
                     elide: Text.ElideRight
                     color: cc.player ? Tui.text : Tui.dim
                     font.family: Tui.family
-                    font.pixelSize: 13
-                    font.weight: Font.DemiBold
+                    font.pixelSize: cc.player ? 13 : 12
+                    font.weight: cc.player ? Font.DemiBold : Tui.dimWeight
                 }
                 Text {
                     visible: cc.player !== null
@@ -187,8 +187,8 @@ TuiPanel {
                     elide: Text.ElideRight
                     color: Tui.dim
                     font.family: Tui.family
-                    font.pixelSize: 12
-                    font.weight: Font.Medium
+                    font.pixelSize: 11
+                    font.weight: Tui.dimWeight
                 }
             }
             Row {
@@ -346,8 +346,8 @@ TuiPanel {
                             text: modelData[0]
                             color: Tui.dim
                             font.family: Tui.family
-                            font.pixelSize: 12
-                            font.weight: Font.Medium
+                            font.pixelSize: 11
+                            font.weight: Tui.dimWeight
                         }
                         Text {
                             text: modelData[1].known ? modelData[1].value + "%" : "–"

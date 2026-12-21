@@ -36,7 +36,8 @@ RowLayout {
         text: prompt.label
         color: Tui.isCursor(prompt) ? Tui.selText : Tui.dim
         font.family: Tui.family
-        font.pixelSize: Tui.statusSize
+        font.pixelSize: Tui.statusSize - 1
+        font.weight: Tui.dimWeight
         Rectangle {
             z: -1
             visible: Tui.isCursor(prompt)

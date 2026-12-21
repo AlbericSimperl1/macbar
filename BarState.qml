@@ -13,7 +13,8 @@ Singleton {
     property real clickY: 0
     // name of the screen the panel opened on; only that screen's bar shows it
     property string screenName: ""
-    // geopend met een klik op een widget (niet via IPC / een melding): de bar onderstreept dan die widget
+    // geopend met een klik op een widget: het panel hangt dan aan de bar en de widget wordt onderstreept;
+    // anders (sneltoets/IPC, melding) opent het midden op het scherm
     property bool fromBar: false
     // Liquid Glass van het Bedieningspaneel: aan, en de momentopname van het scherm die het glas breekt (gezet door shell.qml)
     property bool glassLiquid: false
@@ -35,7 +36,7 @@ Singleton {
         }
     }
 
-    function toggle(panel, x, y, screen) {
+    function toggle(panel, x, y, screen, centered) {
         if (panelOpen && activePanel === panel && screenName === (screen ? screen.name : "")) {
             panelOpen = false;
             activePanel = "none";
@@ -43,9 +44,9 @@ Singleton {
             clickX = x !== undefined ? x : 0;
             clickY = y !== undefined ? y : 0;
             screenName = screen ? screen.name : "";
+            fromBar = !centered;
             activePanel = panel;
             panelOpen = true;
-            fromBar = true;
         }
     }
 
@@ -67,10 +68,8 @@ Singleton {
         onTriggered: {
             const p = root._pending;
             root._pending = null;
-            if (p && !root.panelOpen) {
-                root.toggle(p.panel, p.s.width / 2, p.s.height / 2, p.s);
-                root.fromBar = false;
-            }
+            if (p && !root.panelOpen)
+                root.toggle(p.panel, p.s.width / 2, p.s.height / 2, p.s, true);
         }
     }
     function fromKeys(panel, s) {
@@ -83,8 +82,7 @@ Singleton {
             openDelay.restart();
             return;
         }
-        toggle(panel, s.width / 2, s.height / 2, s);
-        fromBar = false;
+        toggle(panel, s.width / 2, s.height / 2, s, true);
     }
 
     function focusedScreen() {

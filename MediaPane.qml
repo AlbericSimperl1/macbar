@@ -146,7 +146,8 @@ TuiPane {
                     elide: Text.ElideRight
                     color: Tui.dim
                     font.family: Tui.family
-                    font.pixelSize: Tui.size
+                    font.pixelSize: Tui.size - 1
+                    font.weight: Tui.dimWeight
                 }
                 Item {
                     Layout.fillHeight: true
@@ -251,7 +252,8 @@ TuiPane {
                 text: root.formatTime(root.trackLength)
                 color: Tui.dim
                 font.family: Tui.family
-                font.pixelSize: 14
+                font.pixelSize: 13
+                font.weight: Tui.dimWeight
                 font.features: ({ "tnum": 1 })
             }
         }
